@@ -73,6 +73,8 @@ class Repo:
 
     def blobs(self, shas: list[str]) -> Iterator[tuple[str, bytes | None]]:
         """The content of many files, one after the other."""
+        if not shas:
+            return
         with tempfile.TemporaryFile() as wanted:
             wanted.write('\n'.join(shas).encode() + b'\n')
             wanted.seek(0)

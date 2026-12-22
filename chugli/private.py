@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from .words import words
+from .words import text_of, words
 
 TEXT = {'.md', '.markdown', '.txt', '.org', '.rst', '.csv', '.vcf'}
 SKIP = {'node_modules', '__pycache__', 'venv'}
@@ -97,7 +97,7 @@ def read(path: Path) -> str:
     try:
         if path.stat().st_size > BIG:
             return ''
-        return path.read_text(encoding='utf-8', errors='ignore')
+        return text_of(path.read_bytes()) or ''
     except OSError:
         return ''
 

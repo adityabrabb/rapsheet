@@ -12,3 +12,15 @@ WORD = re.compile(rf'(?:[^\W_]|[{re.escape(MARKS)}])+')
 def words(text: str) -> list[str]:
     """Every word of a text, in lower case."""
     return WORD.findall(unicodedata.normalize('NFC', text).lower())
+
+
+def text_of(body: bytes) -> str | None:
+    """The text in a file, or None when it holds something else."""
+    if body[:2] in (b'\xff\xfe', b'\xfe\xff'):
+        # ----- PowerShell and older Windows programs write UTF-16
+        text = body.decode('utf-16', 'ignore')
+    elif b'\0' in body[:8000]:
+        return None
+    else:
+        text = body.decode('utf-8-sig', 'ignore')
+    return text.replace('\r\n', '\n')

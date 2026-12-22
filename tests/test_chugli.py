@@ -128,6 +128,36 @@ class Life(unittest.TestCase):
                       out.getvalue())
 
 
+class Unusual(unittest.TestCase):
+    """Repositories and files that are not what one expects."""
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+        subprocess.run(['git', 'init', '--quiet', temp.name], check=True)
+
+    def places(self):
+        """Where the name of a friend turns up."""
+        private = Private()
+        private.add_name('Rohan Mehta', sure=True)
+        check = Check(private, ())
+        check.repo(Repo(self.folder))
+        return [place for found in check.found.values()
+                for place in found.places]
+
+    def test_a_repository_without_commits(self):
+        self.assertEqual(self.places(), [])
+        Life.write(self.folder / 'plan.md', 'Ask Rohan Mehta')
+        self.assertEqual(self.places(), ['plan.md'])
+
+    def test_text_that_powershell_wrote(self):
+        for name, code in (('a.txt', 'utf-16-le'), ('b.txt', 'utf-16-be')):
+            (self.folder / name).write_bytes(
+                '\ufeffAsk Rohan Mehta'.encode(code))
+        self.assertEqual(self.places(), ['a.txt', 'b.txt'])
+
+
 class Signs(unittest.TestCase):
     """Patterns, without a repository."""
 

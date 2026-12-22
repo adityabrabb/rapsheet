@@ -6,7 +6,7 @@ from .photos import says_where
 from .private import MOST_WORDS, RUN, Private, runs, sentence
 from .repo import Repo
 from .signs import NOBODY, signs
-from .words import words
+from .words import text_of, words
 
 MESSAGES = 'commit messages'
 # ----- names of packages and the text of a licence are nobody's secret
@@ -102,5 +102,5 @@ class Check:
             elif says_where(body):
                 self.add('photo that says where it was taken', path, path,
                          state)
-            elif b'\0' not in body[:8000]:
-                self.text(body.decode('utf-8', 'ignore'), path, state)
+            elif (text := text_of(body)) is not None:
+                self.text(text, path, state)

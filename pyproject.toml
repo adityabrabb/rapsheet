@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chugli"
-version = "1.0.0"
+version = "1.0.1"
 description = "Finds what a public git repository gives away about you: names, sentences from your notes, addresses, photos with a place."
 readme = "README.md"
 license = "MIT"
