@@ -9,13 +9,13 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-from chugli import cli
-from chugli.check import Check
-from chugli.photos import says_where
-from chugli.private import Private
-from chugli.repo import Repo
-from chugli.signs import signs
-from chugli.words import words
+from rapsheet import cli
+from rapsheet.check import Check
+from rapsheet.photos import says_where
+from rapsheet.private import Private
+from rapsheet.repo import Repo
+from rapsheet.signs import signs
+from rapsheet.words import words
 
 MAIL = 'mira@miras-own-kites' + '.in'
 SECRET = 'Soak the spars overnight and rub them with linseed oil twice'
@@ -119,7 +119,7 @@ class Life(unittest.TestCase):
 
     def test_the_command_says_so_and_ends_with_one(self):
         out = io.StringIO()
-        args = ['chugli', str(self.repo), '--private', str(self.notes)]
+        args = ['rapsheet', str(self.repo), '--private', str(self.notes)]
         with mock.patch.object(sys, 'argv', args), redirect_stdout(out):
             out.reconfigure = lambda **_: None
             self.assertEqual(cli.main(), 1)

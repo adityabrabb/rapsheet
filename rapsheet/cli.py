@@ -21,7 +21,7 @@ SHORT = re.compile(r'^[\w.-]+/[\w.-]+$')
 def options() -> argparse.ArgumentParser:
     """What can be said on the command line."""
     say = argparse.ArgumentParser(
-        prog='chugli', fromfile_prefix_chars='@',
+        prog='rapsheet', fromfile_prefix_chars='@',
         description='Finds what a git repository gives away about you, in '
         'every version of every file. Nothing leaves your computer.')
     say.add_argument('repo', nargs='*', default=['.'],
@@ -100,7 +100,7 @@ def look(address: str, private: Private, allow: list[str]) -> bool:
         check.repo(Repo(folder))
         return report(folder.name, check)
     # ----- git marks its files read-only, which Windows will not delete
-    folder = tempfile.mkdtemp(prefix='chugli-')
+    folder = tempfile.mkdtemp(prefix='rapsheet-')
     try:
         check.repo(Repo(fetch(address, folder)))
         return report(address, check)
@@ -122,6 +122,6 @@ def main() -> int:
         private = learn(said.private, said.name)
         found = [look(repo, private, said.allow) for repo in said.repo]
     except (ValueError, OSError) as error:
-        print(f'chugli: {error}', file=sys.stderr)
+        print(f'rapsheet: {error}', file=sys.stderr)
         return WRONG
     return FOUND if any(found) else 0

@@ -19,4 +19,4 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests
-      - run: pip install . && chugli --help
+      - run: pip install . && rapsheet --help

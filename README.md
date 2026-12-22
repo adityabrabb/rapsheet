@@ -1,17 +1,18 @@
-# Chugli चुगली
+# Rapsheet
 
 **Finds what your public repository tells people about you.**
 
-*Chugli* (CHOOG-lee) is Hindi for telling tales about somebody.
+A rap sheet is the list of everything the police have on somebody. This is the
+one your repository keeps on you.
 
-Secret scanners look for keys. Chugli looks for *you*: the friend named in an
+Secret scanners look for keys. Rapsheet looks for *you*: the friend named in an
 old README, a sentence from your diary, your private e-mail address on every
 commit, the photo that knows where you live. You show it a folder that stays
 private, such as your notes, and it checks that nothing from there is public,
 in every version of every file.
 
 ```console
-$ chugli kites --private ~/notes
+$ rapsheet kites --private ~/notes
 
 kites: 7 telling things in 6 files, old versions included
 
@@ -47,33 +48,33 @@ address of a repository, and then only to download that.
 You need Python 3.10 or newer, and git.
 
 ```sh
-pip install git+https://github.com/adityabrabb/chugli
+pip install git+https://github.com/adityabrabb/rapsheet
 ```
 
 ## Use it
 
 ```sh
-chugli                                    # the repository you are in
-chugli ~/code/kites --private ~/notes     # what is about to be public
-chugli you/kites --private ~/notes        # what is public already, as a stranger
-chugli --name "Rohan Mehta" --allow Obsidian
+rapsheet                                    # the repository you are in
+rapsheet ~/code/kites --private ~/notes     # what is about to be public
+rapsheet you/kites --private ~/notes        # what is public already, as a stranger
+rapsheet --name "Rohan Mehta" --allow Obsidian
 ```
 
 `--private` can be an Obsidian vault, any folder of text files, or one with
 your contacts in it (`.vcf`). Use it as often as you like. Long options fit in
-a file, one per line: `chugli @my-options.txt`.
+a file, one per line: `rapsheet @my-options.txt`.
 
 Check all your public repositories with the GitHub command line:
 
 ```sh
-chugli $(gh repo list --visibility public --json nameWithOwner --jq '.[].nameWithOwner') --private ~/notes
+rapsheet $(gh repo list --visibility public --json nameWithOwner --jq '.[].nameWithOwner') --private ~/notes
 ```
 
 Check before every push, by putting this in `.git/hooks/pre-push`:
 
 ```sh
 #!/bin/sh
-exec chugli --private ~/notes
+exec rapsheet --private ~/notes
 ```
 
 It ends with 1 when it found something, 0 when it did not, and 2 when it could
