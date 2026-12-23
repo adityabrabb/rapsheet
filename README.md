@@ -112,7 +112,7 @@ in GitHub's e-mail settings and use the address it shows you:
 git config --global user.email "12345678+you@users.noreply.github.com"
 ```
 
-Made while publishing [Dimaag](https://github.com/adityabrabb/dimaag), a tool
+Made while publishing [Neurodrill](https://github.com/adityabrabb/neurodrill), a tool
 that reads somebody's whole life and must not publish it.
 
 MIT licence.
